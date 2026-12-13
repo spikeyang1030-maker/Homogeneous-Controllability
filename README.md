@@ -8,7 +8,13 @@
 >
 > 003 齐次漂移系统的全局可控性。纸面候选证明待独立审查，Lean 仅核验部分引理，尚未覆盖完整主定理。
 
-[Read the paper](paper/main.pdf) · [TeX](paper/main.tex) · [Lean declarations](lean/Audit.lean) · [Certificate checker](checker/residual.py) · [中文简介](#中文简介)
+**[Submission draft v2 · 投稿候选稿 PDF](paper/submission/main.pdf)** · [LaTeX](paper/submission/main.tex)
+
+The revised manuscript explains why full Lie rank holds on both sides of the reduction. Appendix A bounds the final local correction by $6D+5$ intervals after a fixed prefix. This bound excludes the prefix. The draft has not been submitted to a journal.
+
+新版补充满秩仍无法区分可控与不可控实例的推导。附录 A 的段数界只适用于末端局部校正。稿件尚未投递期刊。
+
+[Original review draft · 原始评阅稿](paper/main.pdf) · [Original TeX](paper/main.tex) · [Lean declarations](lean/Audit.lean) · [Certificate checker](checker/residual.py) · [中文简介](#中文简介)
 
 Can an algorithm decide whether a controlled system can move exactly between every ordered pair of states? [Liu and Shevchenko, §7, p. 12](https://arxiv.org/pdf/2610.26832#page=12) pose this question for a homogeneous drift and a constant input matrix.
 
@@ -24,7 +30,7 @@ The proposed answer is **undecidable, with a finite certificate for every positi
 
 The two directions use different ideas. Sections 2–3 turn a regular return trajectory into a finite rational certificate. Sections 4–7 encode an integer polynomial equation into a quadratic control system. An integer solution should give open overlap of two reachable closures. Without a solution, a sign obstruction prevents a transfer.
 
-## What can be checked in Lean
+## Scope of the Lean code in this repository
 
 | Result | Formal scope | Remaining work for the manuscript |
 | --- | --- | --- |
@@ -36,9 +42,9 @@ The main completeness theorem has **no end-to-end Lean proof** here. The upper b
 
 ## Where to challenge the proof
 
-1. [Sections 2–3](paper/main.pdf#page=3) · Does the refinement preserve rank when durations are then fixed? Do the rational error bounds work uniformly over the whole parameter box?
-2. [Section 6](paper/main.pdf#page=9) · For solvable equations, does the open set include all final auxiliary coordinates $W$? Interior in a projection would be insufficient. For unsolvable equations, does the obstruction apply to every admissible control word?
-3. [Section 7](paper/main.pdf#page=11) · Check that specialization changes only the integer coefficients and preserves the full basis and fixed input matrix.
+1. [Sections 2–3](paper/submission/main.pdf#page=3) · Does the refinement preserve rank when durations are then fixed? Do the rational error bounds work uniformly over the whole parameter box?
+2. [Section 6](paper/submission/main.pdf#page=9) · For solvable equations, does the open set include all final auxiliary coordinates $W$? Interior in a projection would be insufficient. For unsolvable equations, does the obstruction apply to every admissible control word?
+3. [Section 7](paper/submission/main.pdf#page=12) · Check that specialization changes only the integer coefficients and preserves the full basis and fixed input matrix.
 
 ## Reproduce the checks
 
@@ -68,8 +74,8 @@ python3 -B checker/regression.py
 
 本稿提出一个候选答案。所有可控实例都存在能在有限步核对的有理证书，但不存在对所有输入都停机并正确回答是或否的通用算法。即使把漂移限制为整数系数的齐次二次型，并把维数、输入数和输入矩阵固定为某一组值，困难仍然存在。
 
-目前 Lean 已核验算术间隙和两个带条件的关键推论。完整归约、正例半判定和固定参数的主结论仍需核验。尤其欢迎检查第 6 节能否从整数解得到完整状态空间中的共同开集。
+本仓库发布的 Lean 代码已核验算术间隙和两个带条件的关键推论。完整归约、正例半判定和固定参数的主结论仍需核验。尤其欢迎检查第 6 节能否从整数解得到完整状态空间中的共同开集。
 
 ## Provenance
 
-The researcher selected the question and directed the work. AI systems developed the arguments, manuscript, Lean proofs and computational checks. Internal AI reviews examined complementary parts of the argument. Independent human verification and external peer review are pending. The paper is the original review draft dated 13 December 2026. The partial Lean checks and follow-up checker review took place after that draft was written.
+The researcher selected the question and directed the work. AI systems developed the arguments, manuscript, Lean proofs and computational checks. Internal AI reviews examined complementary parts of the argument. Independent human verification and external peer review are pending. The public Lean checks and follow-up checker review took place after the original draft. Both manuscripts are provided for independent review.
