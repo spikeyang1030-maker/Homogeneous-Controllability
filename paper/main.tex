@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\definecolor{ink}{RGB}{24,64,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Global controllability with homogeneous polynomial drift},
+  pdfauthor={Internal mathematical review draft}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill$\square$\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\se}{\Sigma^0_1}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\begin{document}
+
+\noindent{\sffamily\small\color{ink}RESEARCH DRAFT FOR EXPERT REVIEW\hfill 13 DECEMBER 2026}
+\par\vspace{9pt}
+\noindent{\LARGE\bfseries Global controllability with homogeneous\\[3pt] polynomial drift\par}
+\vspace{6pt}
+\noindent{\large\color{ink}Rational certificates and undecidability for quadratic systems\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+Consider a rational homogeneous polynomial vector field of degree at least two with additive control through a constant rational matrix. Controls take arbitrary real values and are constant on finitely many intervals. We prove that global exact controllability is $\se$-complete under computable many-one reductions. A positive certificate specifies a family of controls on a uniform time grid, polynomial approximations to trajectories and rational error bounds. A certificate with $K$ intervals guarantees transfers between any two states in any prescribed positive time using at most $2K+1$ intervals. For the lower bound, we associate an integer quadratic drift to each integer polynomial equation. An integer solution yields a common open subset of the forward and backward reachable closures. We prove that such an intersection suffices for exact controllability. In the absence of a solution, a sign constraint holds along every trajectory from the origin. Hardness holds for some fixed state and input dimensions and a fixed input matrix.
+
+\smallskip
+\noindent{\small\textbf{Keywords.} Nonlinear control, reachability, homogeneous vector fields, semidecision, Diophantine equations.}
+\par\medskip
+\noindent{\small\textit{Review status.} AI-generated mathematical draft. Independent human verification is pending. A contribution and verification statement appears at the end.}
+
+\section{Problem and results}\label{sec:intro}
+
+Let $n,m\ge1$ and $d\ge2$ be integers. Consider
+\begin{equation}\label{eq:sys}
+       \dot X=f(X)+Bu,\qquad X\in\R^n,\quad u\in\R^m,
+\end{equation}
+where $B\in\Q^{n\times m}$ and every monomial in $f\in\Q[X]^n$ has degree $d$. Zero components are allowed. A control word consists of finitely many pairs $(\tau_i,u_i)$ with $\tau_i>0$ and $u_i\in\R^m$. On successive intervals of these lengths the input is constant with the specified value. Values at switching instants are immaterial. Both the lengths and the amplitudes may be irrational. There is no amplitude bound.
+
+A transfer from $a$ to $b$ requires an absolutely continuous trajectory on the \emph{entire} closed interval $[0,T]$ satisfying \eqref{eq:sys} almost everywhere, with $X(0)=a$ and $X(T)=b$, where $T=\sum_i\tau_i$. The empty word gives the identity at time zero. Global controllability means that for every ordered pair $a,b$ there exists such a transfer. The word and its length may depend on the pair. No completeness assumption on the vector fields is made.
+
+We use the conventions of Liu and Shevchenko \cite[Sections 2 and 7]{LS}. Encode the integers $n,m,d$, the monomial exponents and signed rational coefficients, and the matrix entries by finite strings. Well-formedness is decidable. Write $\cH$ for the set of codes of globally controllable systems of the form \eqref{eq:sys}. A set is $\se$ if a machine halts precisely on its members. It is $\se$-complete if it belongs to $\se$ and every $\se$ set reduces to it by a total computable many-one map.
+
+\begin{theorem}\label{th:main}
+The set $\cH$ is $\se$-complete. There exist fixed positive integers $n_*,m_*$ and a fixed matrix $B_*=(0\ \ I_{m_*})^\top$ for which the set of globally controllable integer homogeneous quadratic drifts on $\R^{n_*}$ with input matrix $B_*$ is already $\se$-complete.
+\end{theorem}
+
+Consequently, there is no decision procedure that terminates on both outcomes, even under the indicated fixed restrictions. Uncontrollability in that family is not recursively enumerable. The theorem makes no claim about the least possible dimensions.
+
+\paragraph{Context.}
+Liu and Shevchenko \cite[Theorem 6.2]{LS} establish hardness for general polynomial systems, including systems with additive controls. In their Section 7 they single out homogeneous drift, observe the scaling property, suggest recursive enumerability and pose the decision question. Their general reduction does not supply the homogeneous restriction needed here.
+
+For odd homogeneous degree, the Jurdjevic--Kupka rank criterion \cite{JK}, in the formulation of \cite[Theorem 1]{Chen}, relates strong controllability to Lie rank. Already $\dot x=u$, $\dot y=x^2$ illustrates the even-degree difficulty. Iterated brackets give both coordinate directions, yet $y$ cannot decrease. The conference abstract of Lyu, Chen and Clark \cite{Lyu} describes a cone iteration and a symmetry condition for passing to spans. Beauchard and Pozzoli \cite[Theorem 1.13]{BP} give sufficient conditions for small-time controllability that include hypotheses on approximate reachability of bracket fields. The systems in Theorem~\ref{th:main} have no additional symmetry or bracket-reachability hypotheses.
+
+\paragraph{Proof structure.}
+Sections~\ref{sec:regular} and~\ref{sec:cert} turn a regular return to zero into a finite certificate. Section~\ref{sec:exact} proves a geometric criterion for passing from two closures to exact transfers. Sections~\ref{sec:arith}--\ref{sec:fixed} give a direct reduction from integer equations using this criterion. Appendix~\ref{app:direct} gives an alternative proof of exactness tailored to the constructed systems. It can replace Section~\ref{sec:exact} in the reduction. Only the last step of the lower bound uses the Diophantine representation theorem.
+
+\section{A regular return on equal time intervals}\label{sec:regular}
+
+For a word $p$ of length $k\ge1$, let $E_k(x,p)$ denote the terminal state, on the domain where the solution exists to the end of each interval. Normalize each interval to $0\le s\le1$ with right-hand side $\tau_i(f(X)+Bu_i)$. An existing segment has compact image and admits a local extension with the same constant input. Smooth dependence on initial data and parameters along that compact segment, followed by finite composition, gives an open domain and a smooth endpoint map. For fixed $p$, the map in $x$ is a local diffeomorphism. Its local inverse uses the local inverse flows in reverse order. This statement about derivatives requires no admissible negative durations.
+
+For $\lambda>0$ the transformation
+\begin{equation}\label{eq:scale}
+ X_\lambda(t)=\lambda X(\lambda^{d-1}t),\qquad
+ u_\lambda(t)=\lambda^d u(\lambda^{d-1}t),\qquad
+ T_\lambda=\lambda^{1-d}T
+\end{equation}
+preserves admissibility and existence on the corresponding closed interval. In particular, transfers between all pairs near zero imply global controllability.
+
+\begin{lemma}\label{le:loop}
+Global controllability is equivalent to the existence of a word $p_*$ of positive length satisfying
+\begin{equation}\label{eq:loop}
+ E_k(0,p_*)=0,\qquad \rank D_pE_k(0,p_*)=n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the system is globally controllable, the images of $p\mapsto E_k(0,p)$ for $k\ge1$, together with zero, cover $\R^n$. These maps vary both durations and amplitudes. If all their derivatives had rank less than $n$, Sard's theorem would give a countable union of null sets. Choose a full-rank parameter and let $b$ be its endpoint. Append a fixed word taking $b$ to zero, possibly the empty word. Its initial-state derivative is invertible, so the outgoing parameter columns retain rank $n$. This proves \eqref{eq:loop} without any assumption that zero is a regular value.
+
+Conversely, solve $E_k(x,p)-y=0$ locally for $n$ independent parameter coordinates by the implicit function theorem. The other coordinates stay fixed. Openness preserves existence and strict positivity of all durations. Equation~\eqref{eq:scale} gives the assertion.
+\end{proof}
+
+The use of nonsingular loops has a precedent in steering driftless systems \cite{Sontag}. We need an additional statement about the partition of the time interval.
+
+\begin{lemma}\label{le:grid}
+If \eqref{eq:loop} holds, there is a return to zero on $K$ intervals of length $1/K$ whose endpoint derivative with respect to the $Km$ amplitudes alone is onto.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:scale} with the single fixed factor $\lambda=T_*^{1/(d-1)}$ determined by the reference duration $T_*>0$. The reference word now has total time one. The same invertible linear reparametrization is applied to all nearby words, whose total times are still free, so the mixed rank is unchanged.
+
+Write $0=t_0<\cdots<t_k=1$ for the reference switching times. Let $P(s)$ be the variational transition matrix from $s$ to $1$. It is continuous across switches and satisfies $P'=-P Df(X)$ on each open interval. Variation of constants and differentiation of an autonomous flow in its duration give
+\[
+ D_{u_i}E_k=\int_{t_{i-1}}^{t_i} P(s)B\,ds,\qquad
+ c_i:=D_{\tau_i}E_k=P(t_i)(f(X(t_i))+Bu_i).
+\]
+The vector $P(s)(f(X(s))+Bu_i)$ is constant on interval $i$ by differentiation. Since $f(0)=0$, we have
+\[
+ c_1=P(0)Bu_1,\qquad c_{i+1}-c_i=P(t_i)B(u_{i+1}-u_i).
+\]
+Thus every derivative column lies in the span of $P(s)Be_j$, $0\le s\le1$, $1\le j\le m$. This finite-dimensional space is closed and contains the integral columns. It equals $\R^n$.
+
+Choose $n$ independent sample columns. By continuity, perturb their times to distinct interior times away from the switches. Around them take disjoint short intervals, each inside a single old interval. The selected integrals divided by their lengths tend to the independent samples. Subdividing at the new endpoints and initially copying the old amplitudes preserves the trajectory. The integrals now occur as independent amplitude columns.
+
+Solve the return equation for those $n$ amplitudes with all durations and remaining amplitudes free. By the implicit function theorem one can choose nearby positive rational durations summing to one, adjust the selected amplitudes, and retain full amplitude rank. Take a common denominator $K$ and split into intervals of length $1/K$. The old amplitude map factors through the new one by linear replication of amplitudes. Hence the new rank is still $n$.
+\end{proof}
+
+\paragraph{Why the intermediate subdivision matters.}
+Consider $\dot r=u$, $r=(x,y)$, with an extra coordinate
+\[
+ \dot w=g(x,y)=x^4+11x^3y-57x^2y^2+11xy^3+y^4 .
+\]
+Use three intervals of length $1/3$ with $r$ following $0,A,B,0$ for $A=(1,0)$, $B=(0,1)$. Write $I(P,Q)=\int_0^1g((1-s)P+sQ)\,ds$ and $F=(I(0,A),I(A,B),I(B,0))^\top$. Direct integration gives
+\[
+ 5F=(1,-2,1)^\top,\qquad
+ 5D_{(A,B)}F=
+ \begin{pmatrix}4&11&0&0\\-4&-11&-11&-4\\0&0&11&4\end{pmatrix}.
+\]
+This is a return. With fixed lengths the amplitudes are equivalent to the two internal vertices and the planar endpoint. At fixed planar endpoint the first variation of $w$ in the internal vertices vanishes, giving amplitude rank two. Increasing the first duration while decreasing the second equally, keeping vertices fixed, gives derivative $3/5$ in $w$. Splitting the first interval in half and varying the midpoint's $x$ coordinate instead gives
+$\frac13\int_0^1 8s^3\min(s,1-s)\,ds=1/8$. Freezing the original partition would lose rank.
+
+
+\section{A finite rational certificate}\label{sec:cert}
+
+Use the maximum norm, with its induced matrix norm. For a continuous map from a box in $\R^n$ to $\R^n$, strict negativity of component $i$ on the lower $i$-face and strict positivity on the upper $i$-face imply a zero. Indeed, project the identity minus the map onto the box by coordinatewise clipping. Brouwer's theorem gives a fixed point. The signs exclude every boundary point and the interior fixed point is a zero. We use this form of the Poincar\'e--Miranda theorem twice.
+
+\subsection{A rational family of controls}
+Write $E(x,U)$ for the fixed-grid endpoint in Lemma~\ref{le:grid}. At the regular return $U_*$ choose a right inverse $J$ of $D_UE(0,U_*)$. Uniformly for $z\in Q_0=[-1,1]^n$,
+\[
+ E(0,U_*+\rho Jz)=\rho z+o(\rho)\qquad(\rho\downarrow0).
+\]
+For a sufficiently small fixed $\rho>0$ the entire parameter box lies in the existence domain. On each face $z_i=\sigma$, $\sigma\in\{-1,1\}$, the signed endpoint component is at least $\rho/2$. Compactness and openness permit a simultaneous rational perturbation of the constant and linear terms. We obtain
+\begin{equation}\label{eq:slice}
+ U(z)=a+Cz,\quad a\in\Q^{Km},\quad C\in\Q^{Km\times n},
+ \qquad \sigma E_i(0,U(z))>0\quad (z_i=\sigma)
+\end{equation}
+with existence throughout $Q_0$. The exact parameter realizing a transfer will remain real.
+
+\subsection{The finite test}\label{sec:test}
+A candidate consists of $K,M\ge1$ integral, the rational affine family in \eqref{eq:slice}, positive rationals $R,\eta,\beta$, and $K$ vectors $p_j(s,z)$ of rational polynomials. Here $s\in[0,1]$ is local normalized time and $U_j$ is block $j$ of $U$. Put
+\begin{equation}\label{eq:error}
+ G_j(X,z)=\frac{f(X)+BU_j(z)}{K},\qquad
+ L=d R^{d-1}\max_i\sum_\alpha |f_{i,\alpha}|,\qquad
+ D=(\beta+K\eta)3^{\lceil L\rceil}.
+\end{equation}
+On $[-R,R]^n$ the row-sum bound for $Df$ is $L$, since the exponents of each monomial sum to $d$. We require
+\begin{align}
+ p_1(0,z)&=0,\qquad p_{j+1}(0,z)=p_j(1,z)\quad(1\le j<K),\label{eq:glue}\\
+ \norm{p_j(s,z)}+D&<R,\label{eq:radius}\\
+ \norm{\partial_s p_j(s,z)-G_j(p_j(s,z),z)}&<\eta,\label{eq:res}\\
+ \sigma p_{K,i}(1,z)&>D+\beta\qquad (z_i=\sigma).\label{eq:faces}
+\end{align}
+The middle two conditions apply on each full product $[0,1]\times Q_0$.
+
+Test \eqref{eq:glue} by equality of coefficients. In each scalar inequality substitute any fixed face coordinates, expand and collect like terms. Divide each remaining active coordinate into $M$ equal closed intervals. Compute an interval enclosure on each product cell by enclosing each power on its interval, multiplying intervals using the four endpoint products and adding term intervals. For even positive powers include zero as the minimum if the interval contains zero. A constant polynomial needs one cell. Require the \emph{entire} resulting interval to satisfy the strict inequality, testing both signs for absolute values. Failure to certify one cell rejects this candidate. All operations use finite integers and rationals.
+
+\begin{theorem}\label{th:cert}
+A system \eqref{eq:sys} is globally controllable if and only if a candidate passes this test. A passing candidate certifies unit-time transfers between all pairs in $[-\beta,\beta]^n$.
+\end{theorem}
+\begin{proof}
+\emph{Soundness.}
+Concatenate the normalized intervals into $[0,K]$ using \eqref{eq:glue}. Fix $z$ and an initial state of norm at most $\beta$. The true solution starts in the state box by \eqref{eq:radius} and $\beta\le D$. Up to a possible first exit, its distance $e(r)$ from the concatenated approximation satisfies
+\[
+ e(r)\le\beta+r\eta+\frac{L}{K}\int_0^r e(v)\,dv
+ \le(\beta+K\eta)\exp(Lr/K)\le D ,
+\]
+where the second bound follows by Gronwall's inequality applied to the first. Condition~\eqref{eq:radius} excludes first contact with the boundary. A solution confined to this compact box has a bounded derivative on each of the finitely many pieces. It has a limit at any finite terminal time and can continue locally if time remains. Thus it exists on the entire interval, even when other data give finite escape.
+
+The endpoint is continuous in $z$ by smooth dependence on the open existence domain. For any target $y$ of norm at most $\beta$, \eqref{eq:faces} gives strict opposite signs for the components of $E(x,U(z))-y$. The box theorem above gives a transfer. Scaling proves global controllability.
+
+\emph{Completeness.}
+Start with \eqref{eq:slice}. The zero-initial-state trajectories on the closed segments form a finite union of continuous images of compact sets. Choose rational $R$ more than two above their uniform norm bound. This fixes $L$. Let $\gamma>0$ be the minimum of the signed true terminal components on their respective faces. Choose $\beta,\eta>0$ rational with $D<1$ and $D+\beta<\gamma/2$.
+
+On each closed segment the true normalized derivative is continuous in $(s,z)$, taking one-sided values at its ends. Approximate each derivative uniformly within $\epsilon$ by rational polynomials, by polynomial approximation on a compact box and rational approximation of the finitely many coefficients. Integrate in $s$ and set the integration constants to the preceding polynomial endpoints, starting at zero. This enforces \eqref{eq:glue} and gives a uniform state error at most $K\epsilon$. Choose $K\epsilon<\min(1,\gamma/2)$. The approximations then stay in the state box and the residual is at most $\epsilon+(L/K)K\epsilon$. Taking $(1+L)\epsilon<\eta$ gives all strict inequalities with positive margins.
+
+For each resulting polynomial, the widths of the computed intervals tend to zero uniformly as the mesh tends to zero. For products the width is bounded by the sum of each factor's width times the other factor's absolute bound. All intermediate bounds are finite on the original compact box. Induction over the finite expression gives the assertion, including for repeated variables. A single sufficiently large $M$ therefore works for all tests.
+\end{proof}
+
+Enumerate finite strings in order of length, discard malformed candidates and perform the finite test on the rest. This proves $\cH\in\se$. No algorithm for determining the true trajectory bound, finding an exact return, or recognizing a maximal existence time is required. The accompanying Python program implements individual checks on specified expression data. The abstract proof assumes unbounded computational resources. A resource failure in an implementation carries no mathematical verdict.
+
+\begin{corollary}\label{co:time}
+For a passing certificate with $K$ pieces, every transfer is possible in at most $K$ pieces with free time and in at most $2K+1$ pieces for every prescribed time $T>0$. If $T$ is rational, the latter durations can all be rational.
+\end{corollary}
+\begin{proof}
+For free time use \eqref{eq:scale} once. For prescribed time choose a positive integer $\lambda$ with $\lambda\beta>\max(\norm{a},\norm{b})$ and $2\lambda^{1-d}<T$. Scale the unit-time transfers from $a/\lambda$ to zero and from zero to $b/\lambda$. Wait at zero with zero input for $T-2\lambda^{1-d}$. The moving pieces have length $1/(K\lambda^{d-1})$.
+\end{proof}
+
+\paragraph{An exact check.}
+For $\dot x=x^2+u$, take $K=M=1$, $U(z)=z/100$, $p(s,z)=sz/100$, $R=1/4$, $\eta=1/5000$ and $\beta=1/1000$. The residual is $-s^2z^2/10000$, $L=1/2$, $D=9/2500$ and the final face margin is $27/5000$. Bounds in the interior matter. For the same equation a variable-duration proposal $u=z$, $\tau=4-3z$ from zero has endpoints $-\tanh 7$ and $\tan 1$ on the two faces, yet at $z=1/2$ the solution escapes at $\pi/\sqrt{2}<5/2=\tau$.
+
+\section{Exact transfers from an open intersection}\label{sec:exact}
+
+Let $\cR^+$ be the endpoints of admissible words starting at zero and $\cR^-$ the initial points admitting a word to zero. Put $C^\pm=\overline{\cR^\pm}$, with closure in the full state space. We give the accessibility argument directly to keep track of the actual positive-time words. For background on interiors of attainable sets see Krener \cite{Krener}.
+
+\begin{proposition}\label{pr:open}
+If $C^+\cap C^-$ contains a nonempty open set, then \eqref{eq:sys} is globally controllable.
+\end{proposition}
+\begin{proof}
+Let $V_0=\im B$ and $V_{j+1}=V_j+\spn f(V_j)$. At stabilization the subspace $V_\infty$ is invariant under every constant-control field $F_b=f+Bb$. This follows by solving on the subspace and using uniqueness. Thus $C^+\subseteq V_\infty$ and the interior hypothesis forces $V_\infty=\R^n$.
+
+The real Lie algebra of the $F_b$ contains $f$ and all constant fields in $V_0$. If it contains the constant field $v$, using the convention $[v,f]=Df\,v$, it contains
+\[
+ \operatorname{ad}_v^d f=D_v^d f=d!\,f(v).
+\]
+The last identity follows by taking the leading coefficient of $f(X+tv)$. Induction gives all constant fields, hence full Lie rank everywhere.
+
+Choose an open ball $O'$ contained in the intersection and avoiding zero. It contains an actual forward endpoint of a positive-length word. For each amplitude list $\mathbf b$, consider the endpoint $P_{\mathbf b}(\tau)$ from zero as a function of its positive durations alone. Maximize $\rank D_\tau P_{\mathbf b}$ over \emph{all} lengths, all lists and all admissible durations with endpoint in $O'$. A maximum $r$ is attained since the set of ranks is a nonempty subset of $\{0,\ldots,n\}$.
+
+Fix a maximizing list and durations. Openness of the domain and a nonzero minor give locally constant rank $r$ by maximality, with the rank-zero case immediate. The constant rank theorem, after shrinking the duration neighborhood, gives an embedded image patch $S\subset O'\cap\cR^+$. At every parameter in that neighborhood the derivative image is the tangent space of $S$ at its endpoint.
+
+Append an arbitrary constant input $b$ for a short positive time $s$. At each parameter the extended word remains admissible with endpoint in $O'$ for sufficiently small $s>0$. Its derivative in all durations has rank at most $r$ by the original comparison. Taking $s\downarrow0$ and using closedness of the rank bound gives
+\[
+ \rank[\,D_\tau P_{\mathbf b}(\tau)\ \ F_b(P_{\mathbf b}(\tau))\,]\le r.
+\]
+Only local smoothness at zero time is used in this limit. Every $F_b$ is tangent along the entire patch. Brackets of tangent fields are tangent, as is seen by applying them to functions vanishing on the patch. Full Lie rank now gives $r=n$.
+
+The patch contains a nonempty open set of actual forward endpoints, each with a full-rank duration preimage. Since this open set lies in $C^-$, it meets $\cR^-$. Fix a return word from one such common point. Its initial-state derivative is invertible. Concatenation gives a regular return and Lemma~\ref{le:loop} finishes the proof.
+\end{proof}
+
+For even $d$, the transformation $X(t)\mapsto-X(T-t)$ with input $u(T-t)$ is an involution on actual trajectories. In particular,
+\begin{equation}\label{eq:reflect}
+ \cR^-=-\cR^+,\qquad C^-=-C^+.
+\end{equation}
+A common relatively open subset of a proper subspace would not suffice. In the example $\dot x=u$, $\dot y=x^2$, the two closures meet along $y=0$, while the actual sets meet only at zero. Indeed, arbitrarily short ramps move $x$ with arbitrarily small cost in $y$, but zero cost forces $x$ identically zero.
+
+
+\section{Encoding integer solutions by a linear flow}\label{sec:arith}
+
+We now construct a reduction independently of the certificate machinery. Let $P\in\Z[U_1,\ldots,U_l]$ and choose an integer $k\ge1$ at least its degree, allowing the zero polynomial. Our first goal is to express a test for an integer zero as strict positivity of a scalar linear functional along an orbit of commuting integer matrices.
+
+\subsection{A weighted trigonometric inequality}
+Trigonometric penalties for integrality have a long history. See Poonen \cite[Theorem 9.2 and Remark 9.3]{Poonen} for Richardson's method and a variant due to Laczkovich. Homogenization with a scale variable selected from $\pi\Z$ occurs in a reduction for matrix-exponential equations \cite[Section 5.2]{OPSW}. Here we need a uniform sign gap, integer derivative matrices, and a scalar output on a commuting orbit.
+
+Set $s=l+1$, write $t=(t_0,\ldots,t_l)$, and define
+\begin{align}
+ Q(t)&=\sum_\alpha P_\alpha t_0^{k-|\alpha|}\prod_{i=1}^l t_i^{\alpha_i},
+ &S(t)&=(1+\|t\|_2^2)^{1/2},\nonumber\\
+ M&=\bigl(8k(1+\|Q\|_1)2^k\bigr)^2,
+ &\|Q\|_1&=\sum_\alpha |P_\alpha|,\nonumber\\
+ g(t)&=1-(t_0-3)^2-Q(t)^2
+       -M S(t)^{2k-2}\sum_{j=0}^l\sin^2 t_j .\label{eq:g}
+\end{align}
+In this part $M$ is a penalty coefficient, independent of the grid in Section~\ref{sec:cert}.
+
+\begin{lemma}\label{le:gap}
+If $P$ has an integer zero, then $g(t)>1/2$ for some $t\in\R^s$. Otherwise $g(t)\le-1/2$ for every $t\in\R^s$.
+\end{lemma}
+\begin{proof}
+For an integer zero $b$ take $t=\pi(1,b)$. The value is $1-(\pi-3)^2>1/2$. Conversely, suppose $g(t)>-1/2$. Put $c=\sqrt{3/2}$ and abbreviate $S=S(t)$. Then
+\[
+ |t_0-3|<c,\qquad |Q(t)|<c,\qquad
+ |\sin t_j|<\frac{c}{\sqrt M S^{k-1}} .
+\]
+Rounding each coordinate to the nearest multiple of $\pi$ gives $t'=\pi(1,b)$ with $b\in\Z^l$, since $(3-c,3+c)\subset(\pi/2,3\pi/2)$. The chord bound for sine on $[0,\pi/2]$ yields
+\[
+ \norm{t-t'}\le\frac{\pi c}{2\sqrt M S^{k-1}}<1.
+\]
+Along the connecting segment the maximum norm is at most $2S$. For a monomial of degree $k$ the gradient has $1$-norm at most $k(2S)^{k-1}$. Thus
+\[
+ |Q(t')-Q(t)|\le k\|Q\|_1(2S)^{k-1}
+            \frac{\pi c}{2\sqrt M S^{k-1}}\le\frac{\pi c}{32}.
+\]
+Consequently $\pi^k |P(b)|=|Q(t')|<c(1+\pi/32)<2$. Integrality and $k\ge1$ force $P(b)=0$.
+\end{proof}
+
+The weight is essential to this estimate. With $P(U,V)=2UV-1$ and $k=2$, the points $t=(\pi,\pi N,\pi/(2N))$ satisfy $Q(t)=0$. Removing $S^{2k-2}$ would give a penalty $M\sin^2(\pi/(2N))$ tending to zero along positive integers $N$, despite the absence of an integer zero.
+
+\subsection{A spanning orbit}
+Let $X(t)$ list the monomials in $t$ of total degree at most $2k$, each multiplied by each function in
+\[
+ 1,\quad \cos(2t_j),\quad\sin(2t_j)\qquad(0\le j\le l).
+\]
+Put the constant function first, and fix the remaining order once $l,k$ are chosen. In the rest of the reduction $D$ denotes the dimension of this column. Write
+\[
+ D=(1+2s)\binom{s+2k}{2k},\qquad e=X(0),\qquad r(x)=x_1 .
+\]
+In particular, $e$ also has ones in the pure cosine entries.
+
+\begin{lemma}\label{le:span}
+One can compute commuting matrices $A_j\in\Z^{D\times D}$ and an integer row $\ell$ such that, for $T(t)=\exp(\sum_{j=0}^l t_j A_j)$,
+\begin{equation}\label{eq:orbit}
+ X(t)=T(t)e,\qquad r(X(t))=1,\qquad \ell X(t)=g(t),\qquad
+ \spn\{X(t):t\in\R^s\}=\R^D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Termwise differentiation gives $\partial_j X=A_j X$. In tensor product order $A_j$ is the sum of monomial differentiation on the first factor and the rotation block $\left(\begin{smallmatrix}0&-2\\2&0\end{smallmatrix}\right)$ on the $j$th cosine-sine pair of the second factor, zero on the other entries of that factor. Monomial derivatives commute, the rotation blocks are disjoint, and operations on separate factors commute. Integrating on a line gives $X(t)=T(t)e$. Also $T(t)T(v)=T(t+v)$. The identity $\sin^2 t_j=(1-\cos(2t_j))/2$ and evenness of $M$ give the integer readout $\ell$ by expansion of \eqref{eq:g}.
+
+If a row annihilates the orbit, writing sines and cosines as exponentials gives a relation $\sum_\nu p_\nu(t)e^{i\nu\cdot t}=0$, for frequencies $0,\pm 2e_j$ and polynomials of degree at most $2k$. Restrict to $t=t_*+\lambda(1,2,\ldots,s)$. The projected frequencies $\omega_\nu$ are distinct. To isolate a chosen term $\nu$, apply
+\[
+ \prod_{\mu\ne\nu}(\partial_\lambda-i\omega_\mu)^{2k+1}.
+\]
+Every other term vanishes. After removing the chosen exponential, each factor acts on polynomials as $(\partial_\lambda+c)^{2k+1}$, $c\ne0$. This operator is invertible because differentiation is nilpotent on polynomials of the given degree bound. Hence the original chosen coefficient vanishes on the line. Evaluate at $\lambda=0$ and vary $t_*$. All the polynomials vanish identically. Independence of monomials now forces the annihilating row to be zero.
+\end{proof}
+
+\section{A quadratic system with additive controls}\label{sec:quadratic}
+
+Let $\chi=(x,y,z)\in\R^D\times\R^2$. Introduce $m=s+5$ additional state coordinates $W=(a_0,\ldots,a_l,p,b,c,v,w)$ and set $H(x)=r(x)(\ell x)$. Define the system
+\begin{equation}\label{eq:quad}
+\begin{aligned}
+ \dot x&=(p^2+yz)e+\sum_{j=0}^l a_j A_j x,\\
+ \dot y&=b^2-H(x)+vy,\qquad
+ \dot z=c^2-H(x)+wz,\\
+ \dot W&=u .
+\end{aligned}
+\end{equation}
+Write $\dot\chi=G(\chi,W)$ for the first three equations. Only $u$ is a control. The drift is homogeneous quadratic with integer coefficients, the state dimension is $D+s+7$, and the input matrix is a zero block of $D+2$ rows above $I_{s+5}$. No value of $\pi$, trigonometric function, orbit basis point or matrix exponential is required in the output code.
+
+\begin{theorem}\label{th:red}
+The system \eqref{eq:quad} is globally controllable if and only if $P$ has an integer zero.
+\end{theorem}
+
+The term $p^2$ injects a nonnegative multiple of $e$. The commuting flow can change this into a nonnegative multiple of any orbit vector. When a positive readout is possible, the scalar equations allow $y$ and $z$ to have opposite signs, so $yz$ supplies the missing negative motion. We prove both implications, including the distinction between limit operations and actual transfers.
+
+\subsection{The obstruction for every continuous path}\label{sec:no}
+
+Suppose there is no integer zero. Fix any forward interval $[0,T_f]$ and any continuous $W$ on it. In particular this includes every actual $W$ obtained from a word. For $\chi(0)=0$ we show $y,z\ge0$ on any such interval on which the solution exists.
+
+Replace $yz$ in the first equation alone by $y_+z_+$, with $h_+=\max(h,0)$. This truncated equation is locally Lipschitz in the state and has a unique local solution. Its linear $x$-part has transition matrix $T(\int_\sigma^t a(\theta)\,d\theta)$ by commutativity. Variation of constants gives, during existence,
+\begin{equation}\label{eq:duhamel}
+ x(t)=\int_0^t (p^2+y_+z_+)(\sigma)\,
+ X\left(\int_\sigma^t a(\theta)\,d\theta\right)d\sigma .
+\end{equation}
+All the weights are nonnegative. Applying the two linear functionals in \eqref{eq:orbit} and Lemma~\ref{le:gap} before multiplying gives
+\[
+ r(x(t))\ge0,\qquad \ell x(t)\le-\tfrac12 r(x(t)),\qquad
+ H(x(t))\le-\tfrac12 r(x(t))^2\le0 .
+\]
+For $V(t)=\int_0^t v(\sigma)\,d\sigma$ we obtain
+\[
+ y(t)=e^{V(t)}\int_0^t e^{-V(\sigma)}
+       \bigl(b(\sigma)^2-H(x(\sigma))\bigr)\,d\sigma\ge0.
+\]
+The same argument applies to $z$. Thus the truncated solution solves the original equation. Uniqueness identifies both on their common interval.
+
+If the original solution exists through $T_f$, the truncated one stays in its compact image for as long as both exist. Boundedness of the right-hand side gives a left limit at any finite terminal time in $[0,T_f]$. The integral equation extends to that endpoint, and if time remains local existence continues the solution. No extension of $W$ past $T_f$ is needed. This proves the sign restriction without presuming that all solutions are complete. From the full zero state one cannot reach a point with $y=-1$.
+
+\subsection{Operations on the reachable closure}\label{sec:closure}
+
+Let $C^+$ be the forward closure for \eqref{eq:quad}. If a fixed word from a point of $C^+$ exists up to its endpoint, that endpoint is in $C^+$. Indeed, nearby actual endpoints admit the same continuation, by openness and continuity of the finite-word flow.
+
+We detail the estimate used for limits below. Suppose a reference solution runs through $[0,\tau]$. In the closed tube of radius one about it, assume the reference field is Lipschitz in the state with constant $A$ and the approximating field differs by at most $\delta$. All approximating fields used below are piecewise continuous in time with finitely many pieces, smooth in the state, and admit local solutions and continuation on compact sets. Until first contact with the tube boundary the error is at most
+\begin{equation}\label{eq:tube}
+              (E_0+\tau\delta)e^{A\tau},
+\end{equation}
+where $E_0$ is the initial error. This follows by adding and subtracting the reference field at the approximating state and integrating. A bound less than one rules out first contact. Compact continuation on each piece then gives existence to the end. The estimate also applies uniformly to a compact family with uniform bounds.
+
+The set $C^+$ is invariant under arbitrary translations of $W$. For a fixed increment $h$, use $u=h/\varepsilon$ for time $\varepsilon>0$. In unit time coordinates, $W$ follows a fixed line segment and $\chi'=\varepsilon G(\chi,W)$, so $\chi$ converges to its initial value by \eqref{eq:tube}. For fixed $W$ the forward equation for $\chi$ is realized by $u=0$.
+
+Consequently any prescribed continuous $W(t)$ along an existing finite $\chi$-trajectory can be used \emph{in the closure}. Approximate the path uniformly by finite step functions. On each step reset $W$ by translation and then hold it fixed. Boundedness of the path gives uniform convergence of the fields on the compact tube. Restore a chosen finite final $W$ before taking the limit. Each approximant here is a finite composition of operations preserving $C^+$.
+
+For the next operations reset $W$ to zero except for the displayed coordinates, hold for time $1/N$, and restore its original value. Let $F_0(\chi)=(yz\,e,-H(x),-H(x))$. In normalized unit time the $\chi$ field equals the middle column below plus $F_0/N$. Take $\alpha\ge0$ and $t\in\R^s$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Held coordinates & Limiting field on $\chi$ & Limiting change\\
+\midrule
+$p=\sqrt{N\alpha}$ & $(\alpha e,0,0)$ & $x\gets x+\alpha e$\\
+$b=\sqrt{N\alpha}$ & $(0,\alpha,0)$ & $y\gets y+\alpha$\\
+$c=\sqrt{N\alpha}$ & $(0,0,\alpha)$ & $z\gets z+\alpha$\\
+$a=Nt$ & $((\sum_j t_jA_j)x,0,0)$ & $x\gets T(t)x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reference segments are constant-speed translations or linear flows, so \eqref{eq:tube} applies to $\chi$ for all large finite $N$. The temporarily assigned $W$ may diverge with $N$. For each fixed $N$ the reset, hold and restoration precede the limit. All four limiting changes preserve $C^+$.
+
+
+\subsection{An open set in both closures}\label{sec:yes}
+
+Suppose $P$ has an integer zero. Choose $t_*$ with $g(t_*)>1/2$. First add $e$ and apply $T(t_*)$ in the closure. This gives
+\[
+ x_*=X(t_*),\qquad y=z=0,\qquad H_*=H(x_*)=g(t_*)>0 .
+\]
+Set $c=\sqrt{H_*}$ and all other components of $W$ to zero. The solution keeps $x=x_*$ and $z=0$, while $\dot y=-H_*$. Run for time $-Y/H_*$ to obtain any $Y<0$, then translate $z$ positively to any $Z>0$. Interchanging $(y,b,v)$ and $(z,c,w)$ supplies the other branch $Z<0<Y$.
+
+Fix such a pair $(Y,Z)$. We can translate $x$ by any signed multiple $\alpha e$ while keeping $y=Y$ and $z=Z$ in the closure. Put $a=b=c=0$. For $\alpha>0$ choose $p^2=1-YZ$, giving speed $h=1$ along $e$. For $\alpha<0$ take $p=0$, giving speed $h=YZ<0$. Use positive duration $\alpha/h$, skipping the operation for $\alpha=0$. Prescribe the line $x(\tau)=x_{\rm in}+h\tau e$ and the continuous functions
+\[
+                 v(\tau)=H(x(\tau))/Y,\qquad w(\tau)=H(x(\tau))/Z .
+\]
+They are bounded on the specified interval. Substitution proves that the prescribed line with the two scalars fixed is a solution. The continuous-path argument of Section~\ref{sec:closure} therefore applies.
+
+Conjugating by the linear flows gives
+\[
+ T(t)\bigl(T(-t)x+\alpha e\bigr)=x+\alpha X(t).
+\]
+Both phase signs are obtained in positive time. By Lemma~\ref{le:span} finitely many such translations can change $x$ arbitrarily. Finally reset $W$ to any chosen value. We have obtained the full-dimensional open set
+\begin{equation}\label{eq:O}
+ O=\R^D\times\{(Y,Z)\in\R^2:YZ<0\}\times\R^{s+5}\ \subseteq\ C^+ .
+\end{equation}
+The two sign branches give $-O=O$. Since the drift is even, \eqref{eq:reflect} puts this same $O$ in $C^-$. Both closures are those of actual words in the full state space of \eqref{eq:quad}. Proposition~\ref{pr:open} now gives global exact controllability. Together with Section~\ref{sec:no} this proves Theorem~\ref{th:red}. \hfill$\square$
+
+\section{Fixed dimensions and computability}\label{sec:fixed}
+
+\noindent\textit{Proof of Theorem~\ref{th:main}.} Fix a many-one complete recursively enumerable set $\mathcal K\subseteq\N_0$, where $\N_0=\{0,1,\ldots\}$. The Davis--Putnam--Robinson--Matiyasevich representation theorem \cite{DPRM} gives a single integer polynomial $F$ with a fixed number $r_0$ of unknowns such that
+\[
+ a\in\mathcal K\quad\Longleftrightarrow\quad
+ \exists U\in\N_0^{r_0}\quad F(a,U)=0 .
+\]
+Use Lagrange's four-square theorem to replace each $U_i$ by a sum of four integer squares. If the representation theorem is stated over the positive integers, apply it first to the shifted set $\{a+1:a\in\mathcal K\}$. Substitute $a+1$ for the parameter and one plus a sum of four squares for each unknown. This covers input zero in either convention.
+
+We obtain integer polynomials $P_a$ in a fixed list of $l=4r_0$ integer unknowns. Take $k=\max(1,2\deg_U F)$, counting total degree in the unknowns only. Use this bound, the original variable list and the full ordered basis of Lemma~\ref{le:span} for \emph{every} $a$, including values where substitution lowers the degree or annihilates the polynomial. Thus
+\begin{equation}\label{eq:fixed}
+ \begin{gathered}
+ s=l+1,\quad D=(1+2s)\binom{s+2k}{2k},\\
+ n_*=D+s+7,\qquad m_*=s+5,\qquad
+ B_*=\begin{pmatrix}0_{(D+2)\times m_*}\\ I_{m_*}\end{pmatrix}
+ \end{gathered}
+\end{equation}
+are fixed. All coefficients in \eqref{eq:quad} are obtained from $a$ by finite integer operations. The numerical value of the penalty may vary with $a$. The map is total and never tests membership in $\mathcal K$.
+
+By Theorem~\ref{th:red} this map reduces $\mathcal K$ to the restricted controllability set. Composition with a reduction to $\mathcal K$ supplies hardness for every recursively enumerable set with the \emph{same} fixed dimensions and matrix. Theorem~\ref{th:cert} gives membership for both the fixed family and the full class $\cH$. This proves Theorem~\ref{th:main}. \hfill$\square$
+
+\paragraph{Scope.}
+The upper bound uses homogeneous scaling, unrestricted amplitudes and full existence of the selected words. The lower bound uses an integer homogeneous quadratic drift with multiple inputs. Neither argument determines the exact arithmetical complexity for unrestricted polynomial drifts. The fixed dimensions in \eqref{eq:fixed} are existential and depend on a chosen Diophantine representation.
+
+\appendix
+\section{A second proof of exactness by finite control words}\label{app:direct}
+
+This appendix starts from the spanning orbit, the explicit hold operations of Section~\ref{sec:closure} and \eqref{eq:O}. It gives a separate route to the positive implication in Theorem~\ref{th:red}, without a Lie algebra or a constant rank argument. Its use of actual finite words depends on the integrator equation $\dot W=u$.
+
+\begin{proposition}\label{pr:inside}
+For \eqref{eq:quad}, every point of $\inter C^+$ is in $\cR^+$.
+\end{proposition}
+\begin{proof}
+Choose $t^1,\ldots,t^D$ such that $X(t^j)$ form a basis, and define the invertible matrix
+\[
+ A=\operatorname{diag}\bigl([X(t^1)\ \cdots\ X(t^D)],1,1\bigr)
+\]
+on the $\chi$ coordinates. Fix $q=(q_\chi,q_W)\in\inter C^+$. Choose $\epsilon>0$ sufficiently small that
+$q'=(q_\chi-A\epsilon\one,q_W)$ is still interior, with $\one$ the column of $D+2$ ones. Choose \emph{one} actual prefix from zero to $p_0$ satisfying
+\[
+ e_0=A^{-1}(p_{0,\chi}-q'_\chi),\qquad
+ \norm{e_0}<\epsilon/8,\qquad \norm{p_{0,W}-q_W}<1.
+\]
+This is possible by the definition of closure. The prefix is fixed on the entire parameter box.
+
+Take parameters $\alpha\in[\epsilon/2,3\epsilon/2]^{D+2}$ and $\zeta\in[-\epsilon/2,\epsilon/2]^m$. The ideal endpoint is
+\begin{equation}\label{eq:ideal}
+                   (p_{0,\chi}+A\alpha,\ q_W+\zeta).
+\end{equation}
+For the $j$th positive increment in the orbit basis, perform $T(-t^j)$, inject $\alpha_j e$, then perform $T(t^j)$. Use the two remaining positive increments in the scalar coordinates. This gives $J=3D+2$ ideal holds. Each is realized approximately by holding at the table value in Section~\ref{sec:closure} for time $1/N$, with the same $N$ for all parameters. The assigned values are continuous functions of the parameters.
+
+\emph{First uniform estimate.}
+Temporarily regard resets as instantaneous. The finitely many ideal $\chi$ segments, with times normalized to $[0,1]$, depend continuously on the compact parameter box. Their closed unit tubes lie in a common compact set. Choose $A_0$ bounding the Lipschitz constants of the ideal fields and $C_0$ bounding $\norm{F_0}$ there. For each hold the running error from an initial error $E$ is bounded, until first contact, by
+\[
+                        (E+C_0/N)e^{A_0}.
+\]
+By finite iteration, large $N$ makes every such error uniformly small and guarantees existence during the holds.
+
+\emph{Second uniform estimate.}
+For fixed $N$ replace each reset by a linear ramp of duration $\delta>0$ in $W$. Include the initial ramp from $p_{0,W}$ and the final ramp to $q_W+\zeta$. Keep all $J+1$ ramps, even if neighboring values agree. On a ramp the actual input is the desired difference divided by $\delta$. On a hold it is zero. These controls are piecewise constant with one common duration list. During the ramps the ideal $\chi$ is held stationary. Both the assigned $W$ values and their linear interpolants have norm at most $c_0 N$ for $N\ge1$, with $c_0$ independent of the parameters. The quadratic field $G$ on the $\chi$ tubes then has norm at most $C_1N^2$. Thus a ramp adds at most $C_1N^2\delta$ to the running error.
+
+Combining the two estimates from zero initial error gives the uniform bound
+\begin{equation}\label{eq:ramp}
+ e^{JA_0}\left(\frac{JC_0}{N}+(J+1)C_1N^2\delta\right).
+\end{equation}
+It bounds partial runs as well as final endpoints. Choose $N$ large and then $\delta$ small, or set $\delta=N^{-3}$ and increase $N$. Making \eqref{eq:ramp} less than one excludes first contact and ensures continuation, since $W$ also remains bounded for each fixed $N$. Make the bound small enough that after multiplication by $A^{-1}$ the final $\chi$ error has norm less than $\epsilon/8$. Shrinking both durations without a rate would be insufficient. A ramp from $p=0$ to $p=\sqrt{N\alpha_j}$ of duration $1/N$ alone has $\int p^2\,dt=\alpha_j/3$.
+
+For this finite choice the endpoint depends continuously on $(\alpha,\zeta)$ and its $W$-component is exact. Subtract $q$ and multiply by $\operatorname{diag}(A^{-1},I_m)$. The result is
+\[
+         (\alpha-\epsilon\one+e_0+\Delta,\ \zeta),\qquad
+         \norm{\Delta}<\epsilon/8.
+\]
+The signed margin on each $\alpha$-face is greater than $\epsilon/4$ and on each $\zeta$-face it is $\epsilon/2$. The box theorem yields a zero. The fixed prefix followed by these finitely many ramps and holds reaches $q$ exactly.
+\end{proof}
+
+For the positive instance, \eqref{eq:O} and Proposition~\ref{pr:inside} give $O\subset\cR^+$. Fix $q\in O$. For a trajectory from zero to $-q\in O$, differentiating $-X(T-t)$ gives $f(-X(T-t))+Bu(T-t)$ by evenness of the drift. Thus we have a fixed return from $q$ to zero. Its fixed-word map sends a sufficiently small reachable neighborhood of $q$ diffeomorphically onto a reachable neighborhood of zero. Reflecting gives a backward neighborhood as well. Shrinking any two states into these neighborhoods, connecting through zero and applying \eqref{eq:scale} proves global controllability.
+
+\clearpage
+\section*{Contribution and verification statement}
+This internal draft was prepared with OpenAI Codex. AI sessions developed the mathematical arguments, generated and checked examples, and wrote the exposition. Two separate AI reviews examined complementary parts of the same frozen proof. A review identified a recursion failure in the original multivariate checker, also reproduced in the coordinating session. The drafting session replaced that code with iterative sparse rational arithmetic and ran finite regression tests. The human sponsor commissioned the work and authorized preparation for expert review. No independent human mathematical verification, formal proof verification or external peer review is represented here. The computations check examples and implementation details only.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{BP}
+K. Beauchard and E. Pozzoli.
+Small-time controllability of affine systems and quadratic Lie brackets.
+\href{https://arxiv.org/abs/2611.02293}{arXiv:2611.02293}, 2026.
+
+\bibitem{Chen}
+C. Chen, A. Surana, A. M. Bloch and I. Rajapakse.
+Controllability of hypergraphs.
+\href{https://arxiv.org/abs/2005.12244}{arXiv:2005.12244}, 2020.
+
+\bibitem{JK}
+V. Jurdjevic and I. Kupka.
+Polynomial control systems.
+\href{https://doi.org/10.1007/BF01455564}{\textit{Math. Ann.} 272 (1985), 361--368}.
+
+\bibitem{Krener}
+A. J. Krener.
+A generalization of Chow's theorem and the bang-bang theorem to nonlinear control problems.
+\href{https://doi.org/10.1137/0312005}{\textit{SIAM J. Control} 12 (1974), 43--52}.
+
+\bibitem{LS}
+J. Liu and I. O. Shevchenko.
+Controllability of polynomial systems is undecidable and not recursively enumerable.
+\href{https://arxiv.org/abs/2610.26832v1}{arXiv:2610.26832v1}, 19 October 2026.
+
+\bibitem{Lyu}
+A. Lyu, X. Chen and A. Clark.
+On controllability of polynomial control systems of even degree.
+\href{https://css.paperplaza.net/conferences/conferences/CDC26/program/CDC26_ContentListWeb_3.html}{IEEE CDC 2026 program, WeBT11.6}.
+Scheduled for 16 December 2026. Program abstract only.
+
+\bibitem{DPRM}
+Yu. V. Matiyasevich.
+Diophantine representation of enumerable predicates.
+\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{\textit{Math. USSR-Izv.} 5 (1971), 1--28}.
+
+\bibitem{OPSW}
+J. Ouaknine, A. Pouly, J. Sousa-Pinto and J. Worrell.
+Solvability of matrix-exponential equations.
+\href{https://arxiv.org/abs/1601.05002}{arXiv:1601.05002}, 2016.
+
+\bibitem{Poonen}
+B. Poonen.
+Undecidable problems: a sampler.
+\href{https://math.mit.edu/~poonen/papers/sampler.pdf}{Author's version}, Section 9.1.3.
+\href{https://arxiv.org/abs/1204.0299}{arXiv:1204.0299}.
+
+\bibitem{Sontag}
+E. D. Sontag.
+Control of systems without drift via generic loops.
+\href{https://doi.org/10.1109/9.400490}{\textit{IEEE Trans. Automat. Control} 40 (1995), 1210--1219}.
+\end{thebibliography}
+\end{document}
