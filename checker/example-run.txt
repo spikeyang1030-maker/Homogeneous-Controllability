@@ -1,0 +1,25 @@
+Python 3.12.3 SymPy 1.12 recursion limit 1000
+ACCEPT {'K': 1, 'L': Fraction(1, 2), 'D': Fraction(9, 2500), 'beta': Fraction(1, 1000), 'margin': Fraction(27, 5000)}
+ACCEPT {'K': 4, 'L': Fraction(3, 1), 'D': Fraction(27, 20000000), 'beta': Fraction(1, 100000000), 'margin': Fraction(9483203979293, 1097600000000000000)}
+REJECT 残差过大
+REJECT 未证整盒有界
+REJECT 未证严格对面
+REJECT 未证严格对面
+REJECT 残差过大
+REJECT 初值或拼接不合
+通过 2 个正证书与 6 个反向测试。
+two holds ACCEPT K=2 L=0 D=1/4 beta=1/8 margin=5/8
+one hold ACCEPT K=1 L=1/2 D=9/2500 beta=1/1000 margin=27/5000
+bad joint REJECT 初值或拼接不合
+R equality REJECT 未证整盒有界
+eta equality REJECT 残差过大
+face equality REJECT 未证严格对面
+lost K would pass REJECT 未证严格对面
+blow-up input REJECT 残差过大
+4 syntax errors correctly raised ValueError
+B n=1000 ACCEPT K=1 L=1/2 D=9/2500 beta=1/1000 margin=27/5000
+mixed first/last M=2 ACCEPT K=1 L=1/2 D=9/2500 beta=1/1000 margin=27/5000
+mixed equality REJECT 残差过大
+reversed last face REJECT 未证严格对面
+24 small exact comparisons with frozen check() passed
+PASS
